@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simple HTML Program</title>
+  <style>
+    body { font-family: system-ui, Arial; padding: 2rem; background:#f6f8fa; color:#111; }
+    header { margin-bottom: 1rem; }
+    button { padding: 0.5rem 1rem; border: none; background:#0366d6; color:#fff; border-radius:6px; cursor:pointer; }
+    button:hover{ background:#0256b3; }
+    .box { margin-top:1rem; padding:1rem; background:#fff; border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.06); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Welcome — Simple HTML Program</h1>
+    <p>Try the input and button below to interact with the page.</p>
+  </header>
+
+  <div class="box">
+    <label for="name">Your name: </label>
+    <input id="name" type="text" placeholder="Type your name" />
+    <button id="greet">Greet me</button>
+
+    <p id="message" style="margin-top:1rem;">Message will appear here.</p>
+    <p><strong>Current time:</strong> <span id="time">--:--:--</span></p>
+  </div>
+
+  <script>
+    const nameInput = document.getElementById('name');
+    const greetBtn = document.getElementById('greet');
+    const msg = document.getElementById('message');
+    const timeEl = document.getElementById('time');
+
+    greetBtn.addEventListener('click', () => {
+      const name = nameInput.value.trim() || 'Friend';
+      msg.textContent = `Hello, ${name}! Nice to meet you.`;
+    });
+
+    function updateTime() {
+      const now = new Date();
+      timeEl.textContent = now.toLocaleTimeString();
+    }
+    updateTime();
+    setInterval(updateTime, 1000);
+  </script>
+</body>
+</html>
